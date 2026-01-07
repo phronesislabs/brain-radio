@@ -68,12 +68,9 @@ class TestAuthEndpoints:
     def test_login_with_spotify_config(self, client, monkeypatch):
         """Test login redirects to Spotify OAuth."""
         # Mock the Spotify OAuth configuration constants
-        # Use patch.object to ensure we're patching the right attributes
-        import brain_radio.api.main as api_main
-
         with (
-            patch.object(api_main, "SPOTIFY_CLIENT_ID", "test_client_id"),
-            patch.object(api_main, "SPOTIFY_CLIENT_SECRET", "test_client_secret"),
+            patch("brain_radio.api.main.SPOTIFY_CLIENT_ID", "test_client_id"),
+            patch("brain_radio.api.main.SPOTIFY_CLIENT_SECRET", "test_client_secret"),
         ):
             response = client.get("/api/auth/login", follow_redirects=False)
             # Should redirect (307) when configured
@@ -331,7 +328,7 @@ class TestOAuthCallback:
         # Mock the AsyncClient class following the pattern used in other tests
         with patch("brain_radio.api.main.httpx.AsyncClient") as mock_client_class:
             mock_client_class.return_value.__aenter__.return_value = mock_client
-            mock_client_class.return_value.__aexit__.return_value = None
+            mock_client_class.return_value.__aexit__ = AsyncMock(return_value=None)
             # Also need to mock Spotify config
             with (
                 patch("brain_radio.api.main.SPOTIFY_CLIENT_ID", "test_client_id"),
