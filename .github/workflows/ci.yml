@@ -38,7 +38,7 @@ jobs:
         run: |
           .checks/scripts/tooling/setup-tools.sh
       - name: Run Trivy filesystem scan
-        uses: aquasecurity/trivy-action@595be6a0f6560a0a8fc419ddf630567fc623531d # 0.22.0
+        uses: aquasecurity/trivy-action@97e0b3872f55f89b95b2f65b3dbab56962816478 # 0.34.2
         with:
           scan-type: 'fs'
           scan-ref: '.'
